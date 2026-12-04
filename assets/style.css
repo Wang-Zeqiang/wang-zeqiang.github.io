@@ -25,6 +25,7 @@ a:focus-visible { outline: 2px solid #000080; outline-offset: 4px; }
 h1 { margin: 0 0 44px; font-size: 30px; line-height: 1.2; }
 h2 { margin: 0 0 18px; font-size: 18px; line-height: 1.25; }
 p { margin: 0 0 17px; }
+.email-address { font-size: 0.85em; overflow-wrap: anywhere; }
 nav {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
