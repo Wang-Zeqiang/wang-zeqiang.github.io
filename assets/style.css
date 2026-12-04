@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+html { scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.page { width: min(810px, calc(100% - 48px)); margin: 36px auto 48px; }
+a { color: #0000cc; text-decoration: underline; }
+a:visited { color: #551a8b; }
+a:hover { color: #000080; }
+a:focus-visible { outline: 2px solid #000080; outline-offset: 4px; }
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  padding: 8px 12px;
+  background: #fff;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
+h1 { margin: 0 0 44px; font-size: 30px; line-height: 1.2; }
+h2 { margin: 0 0 18px; font-size: 18px; line-height: 1.25; }
+p { margin: 0 0 17px; }
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 10px 0;
+  border-top: 1px solid #aaa;
+  border-bottom: 1px solid #aaa;
+  text-align: center;
+  font-weight: bold;
+}
+.biography { padding: 28px 0 16px; }
+.biography p:last-child { margin-bottom: 0; }
+/* The portrait sits beside the bio and stacks above it on small screens. */
+.biography.with-photo {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+}
+.portrait { display: block; width: 200px; height: auto; max-width: 100%; }
+.content-section { margin-top: 16px; padding: 28px 0 8px; border-top: 1px solid #aaa; }
+ul { margin: 0 0 17px; padding-left: 28px; }
+li { margin-bottom: 10px; overflow-wrap: anywhere; }
+.notes-list:empty { display: none; }
+.notes-pending { color: #444; font-style: italic; }
+.site-footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #aaa; color: #444; font-size: 14px; }
+.site-footer p { margin: 0; }
+.error-page h1 { margin-bottom: 24px; }
+.error-code { margin-bottom: 12px; }
+@media (max-width: 600px) {
+  .page { width: calc(100% - 36px); margin-top: 28px; }
+  h1 { margin-bottom: 28px; }
+  .biography.with-photo { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (pointer: coarse) {
+  nav { padding: 0; }
+  nav a { padding: 12px 4px; }
+  .content-section li { padding-block: 5px; }
+}
+@media print {
+  .page { width: 100%; margin: 0; }
+  nav, .skip-link, .site-footer { display: none; }
+  h1 { margin-bottom: 24px; }
+  .content-section { break-inside: avoid; }
+}
