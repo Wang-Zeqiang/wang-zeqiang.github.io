@@ -1,66 +1,258 @@
-# Zeqiang Wang’s personal website
+# Zeqiang Wang — Personal Website
 
-A simple academic website for a short bio, coursework PDFs, and future academic and professional work. Its layout follows the traditional style of https://wenyuanli1995-math.github.io/: serif text, blue links, thin horizontal dividers, and plain lists.
+Source for my personal website, featuring a short biography, coursework notes, and future academic and professional work.
 
-Intended address: **https://wang-zeqiang.github.io**
+I’m an undergraduate at the University of Chicago studying computer science, with a focus on computer systems and machine learning.
 
-There is no installation or build step. The site uses HTML and CSS, with no external fonts, scripts, or services. Open `index.html` in a browser to preview it.
+**Website:** [wang-zeqiang.github.io](https://wang-zeqiang.github.io)
 
-## Publish it on GitHub
+## Overview
 
-1. Sign in to **https://github.com** as **Wang-Zeqiang**.
-2. Create a **public** repository named exactly **wang-zeqiang.github.io**. If it already exists, check its contents before uploading these files.
-3. Open the repository and choose **Add file → Upload files** (or the upload link in a new, empty repository).
-4. Upload the **contents** of this website folder, keeping the `assets` and `notes` folders intact. `index.html` must be directly in the repository, not inside another `wang-zeqiang.github.io` folder. Hidden files are optional for this plain HTML site; if your file picker hides them, you can leave them out.
-5. Save the files using **Commit changes** on the `main` branch.
-6. Open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose **main** and **/(root)**, then click **Save**.
-7. Once publishing finishes, visit **https://wang-zeqiang.github.io**. GitHub says updates can take up to 10 minutes to appear.
+The site uses plain HTML and CSS and is hosted through GitHub Pages. It follows a traditional academic homepage layout with serif text, blue links, simple navigation, and horizontal dividers.
 
-Official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+Current content includes:
 
-## Edit your bio
+- A short biography and personal photo
+- A section for coursework PDFs
+- Links to external profiles
 
-1. In your repository, open `index.html` and click the pencil button.
-2. Find the comment `Replace or expand these paragraphs with your own bio`.
-3. Change the text between `<p>` and `</p>`. Add another paragraph in the same way when you want to include research, projects, or career experience.
-4. Click **Commit changes**. GitHub republishes the site automatically.
+Projects, research, and professional experience can be added as they develop.
 
-The current bio introduces you as a University of Chicago undergraduate studying computer science, with a focus on computer systems and machine learning. You can expand it with research or career experience later.
+## Project Structure
 
-## Add a coursework PDF
+```text
+.
+├── index.html           # Homepage, biography, navigation, and note links
+├── 404.html             # Custom page for missing URLs
+├── assets/
+│   ├── style.css        # Typography, colors, layout, and responsive styles
+│   ├── favicon.svg      # Browser-tab icon
+│   └── portrait.jpg     # Personal photo
+├── notes/               # Coursework PDFs
+├── .nojekyll            # Disables Jekyll processing on GitHub Pages
+├── .gitignore           # Excludes operating-system metadata
+└── README.md
+```
 
-1. In your repository, use **Add file → Upload files** to upload your PDF inside the `notes` folder. If the folder is missing, create it by uploading a folder named `notes` containing your PDF. Use a short filename such as `linear-algebra.pdf`.
-2. Open `index.html` and click the pencil button.
-3. For your first note, remove `<p class="notes-pending">Coursework notes will be added here.</p>`.
-4. Find `<ul class="notes-list" aria-label="Coursework PDFs"></ul>`. Replace it with the example below, changing the filename, title, and course information to match your PDF.
+## Local Development
+
+Open `index.html` in a browser to preview the site. Edit the files in a text editor, save, and refresh the page.
+
+For a local web server, run the following command from the folder containing `index.html`, with Python 3 installed:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Visit [http://localhost:8000](http://localhost:8000). Press **Ctrl+C** in the terminal to stop the server.
+
+There is no package installation or build step.
+
+The usual workflow is:
+
+**Edit → Preview → Commit → Push → Check the published website**
+
+## Common Updates
+
+| Change | File or location |
+| --- | --- |
+| Biography, interests, and contact information | `#about` section in `index.html` |
+| Page title and search description | `<title>` and description `<meta>` tag in `index.html` |
+| Coursework links | `#notes` section in `index.html` |
+| External links | `#links` section in `index.html` |
+| Fonts, colors, spacing, and layout | `assets/style.css` |
+| Personal photo | `assets/portrait.jpg` |
+| Browser-tab icon | `assets/favicon.svg` |
+
+### Update the Biography
+
+Edit the paragraphs inside the section with `id="about"` in `index.html`.
+
+```html
+<p>
+  I’m an undergraduate at the University of Chicago studying computer
+  science, with a focus on computer systems and machine learning.
+</p>
+```
+
+Add further paragraphs for research interests, academic background, or professional experience. Create separate sections when these topics need more space.
+
+### Update the Photo
+
+Replace `assets/portrait.jpg` with the new photo using the same filename.
+
+Update the image’s `width` and `height` attributes in `index.html` to match its actual pixel dimensions:
+
+```html
+<img
+  class="portrait"
+  src="assets/portrait.jpg"
+  alt="Zeqiang Wang"
+  width="1450"
+  height="968"
+  decoding="async"
+>
+```
+
+The CSS preserves the photo’s proportions. It appears beside the biography on larger screens and above it on screens up to 600px wide.
+
+## Add Coursework Notes
+
+1. Save the PDF inside `notes/`, using a descriptive filename such as `linear-algebra.pdf`.
+2. Open `index.html` and find the list with `class="notes-list"`.
+3. Add an entry inside the existing list:
 
 ```html
 <ul class="notes-list" aria-label="Coursework PDFs">
   <li>
-    Linear algebra notes (Course name, semester / year).
-    <a href="notes/linear-algebra.pdf" aria-label="Linear algebra notes (PDF)">[PDF]</a>
+    Linear algebra notes (Course name, quarter / year).
+    <a
+      href="notes/linear-algebra.pdf"
+      aria-label="Linear algebra notes (PDF)"
+    >[PDF]</a>
   </li>
 </ul>
 ```
 
-5. For each additional PDF, copy just the `<li> ... </li>` portion and place it inside the same list. Change its filename, text, and accessible link label.
-6. Save with **Commit changes** and check the new link on the published website.
+When adding the first note, remove this placeholder paragraph:
 
-The PDF opens in the same tab; visitors can use their browser’s PDF controls to read or download it. To update a note later, replace the PDF with a new file using the same filename.
+```html
+<p class="notes-pending">Coursework notes will be added here.</p>
+```
 
-## Files
+For each additional PDF, add another `<li>...</li>` inside the same list.
 
-- `index.html` — name, introduction, biography, and PDF links.
-- `assets/style.css` — colors, layout, and mobile styling.
-- `assets/favicon.svg` — small browser-tab icon.
-- `assets/portrait.jpg` — your personal photo.
-- `notes/` — coursework PDFs. No PDFs have been added yet.
-- `404.html` — the page shown for a missing URL.
+Use lowercase filenames with hyphens. Match filenames exactly in links, since published paths are case-sensitive.
 
-## Update your photo
+Uploading a PDF alone does not add it to the homepage. Each PDF also needs a link in `index.html`.
 
-Your photo is included as `assets/portrait.jpg`. It appears beside the bio on a larger screen and above it on a phone, with its original proportions preserved.
+To update an existing note while keeping its URL, replace the PDF using the same filename.
 
-To change it, replace that file with a new photo using the same filename. Update the image’s `width` and `height` attributes in `index.html` to match the new photo’s dimensions.
+## Add New Sections
 
-You can add an email link, résumé, or a separate work section later without changing the hosting setup. No personal content or photo from the reference website is included.
+Add new sections inside `<main>`, before the external links section.
+
+For example, a projects section could use:
+
+```html
+<section
+  class="content-section"
+  id="projects"
+  aria-labelledby="projects-title"
+>
+  <h2 id="projects-title">Projects</h2>
+
+  <ul>
+    <li>
+      Project name — a brief description of the work.
+    </li>
+  </ul>
+</section>
+```
+
+To link to the section from the navigation, add:
+
+```html
+<a href="#projects">Projects</a>
+```
+
+Each section ID must be unique, and its navigation link must match it.
+
+The navigation currently uses three equal columns. When adding a fourth link, update the `nav` rule in `assets/style.css`:
+
+```css
+grid-template-columns: repeat(4, minmax(0, 1fr));
+```
+
+Check the navigation at a phone-sized width after adding links.
+
+The same section structure can be used for research, professional experience, or publications.
+
+## Styling
+
+The site’s visual styles are defined in `assets/style.css`.
+
+Useful selectors include:
+
+| Selector | Purpose |
+| --- | --- |
+| `body` | Default font, text size, and colors |
+| `.page` | Page width and outer spacing |
+| `nav` | Navigation layout |
+| `.biography.with-photo` | Photo and biography columns |
+| `.portrait` | Displayed photo size |
+| `.content-section` | Section spacing and dividers |
+| `.site-footer` | Footer appearance |
+
+If changing the photo’s displayed width, also update the first column of `.biography.with-photo`.
+
+Keep responsive rules near the bottom of the stylesheet, and check changes at both desktop and phone widths.
+
+## Deploy to GitHub Pages
+
+### Initial Setup
+
+1. Create a public repository named **`wang-zeqiang.github.io`** under **Wang-Zeqiang**.
+2. Upload the website files, keeping `index.html` at the repository root and `assets/` beside it.
+3. Open **Settings → Pages**.
+4. Select **Deploy from a branch**, choose **main** and **/(root)**, and save.
+
+Once deployment finishes, the website will be available at:
+
+**https://wang-zeqiang.github.io**
+
+Updates can take up to 10 minutes to appear.
+
+See [GitHub’s Pages setup guide](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+
+### Publish Updates
+
+Changes committed to `main` are automatically published by GitHub Pages.
+
+Files can be edited or uploaded directly through GitHub. For local development with Git, clone the repository once:
+
+```bash
+git clone https://github.com/Wang-Zeqiang/wang-zeqiang.github.io.git
+cd wang-zeqiang.github.io
+```
+
+After editing and previewing changes in that checkout:
+
+```bash
+git add .
+git commit -m "Update biography and coursework notes"
+git push origin main
+```
+
+Use a commit message that describes the changes being published.
+
+## Review Before Publishing
+
+- Check the layout at desktop and phone widths.
+- Confirm that the photo loads and keeps its proportions.
+- Open new PDF links and check their contents.
+- Check navigation links and keyboard focus using the Tab key.
+- Update the page description if the site’s focus changes.
+
+## Troubleshooting
+
+| Issue | What to check |
+| --- | --- |
+| Homepage shows a 404 | Repository name, Pages settings, deployment status, and `index.html` at the root |
+| Styling or photo is missing | The `assets/` folder and exact filename capitalization |
+| PDF link shows a 404 | The uploaded PDF’s path and its matching `href` |
+| Navigation link does not work | The link’s fragment and the destination section’s ID |
+| Changes have not appeared | Latest deployment under **Actions**; refresh after it completes |
+
+## Future Development
+
+Possible additions include:
+
+- Organizing notes by course or academic year
+- Selected projects with descriptions and source links
+- Research interests and academic work
+- Professional experience
+- A downloadable résumé
+- A public contact email
+
+As the site grows, longer sections can move to separate pages while the homepage remains a brief introduction.
