@@ -28,7 +28,7 @@ p { margin: 0 0 17px; }
 .email-address { font-size: 0.85em; overflow-wrap: anywhere; }
 nav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 10px 0;
   border-top: 1px solid #aaa;
   border-bottom: 1px solid #aaa;
