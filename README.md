@@ -13,7 +13,8 @@ The site uses plain HTML and CSS and is hosted through GitHub Pages. It follows 
 Current content includes:
 
 - A short biography and personal photo
-- A section for coursework PDFs
+- Coursework PDFs grouped by university (UChicago and USC)
+- A linear algebra study plan
 - Links to external profiles
 
 Projects, research, and professional experience can be added as they develop.
@@ -28,6 +29,8 @@ Projects, research, and professional experience can be added as they develop.
 │   ├── style.css        # Typography, colors, layout, and responsive styles
 │   ├── favicon.svg      # Browser-tab icon
 │   └── portrait.jpg     # Personal photo
+├── guides/
+│   └── linear-algebra.html  # Linear algebra study plan
 ├── notes/               # Coursework PDFs
 ├── .nojekyll            # Disables Jekyll processing on GitHub Pages
 ├── .gitignore           # Excludes operating-system metadata
@@ -98,29 +101,32 @@ The CSS preserves the photo’s proportions. It appears beside the biography on 
 
 ## Add Coursework Notes
 
-1. Save the PDF inside `notes/`, using a descriptive filename such as `linear-algebra.pdf`.
-2. Open `index.html` and find the list with `class="notes-list"`.
-3. Add an entry inside the existing list:
+Notes are grouped by university. Each university is an item in the list with `class="notes-groups"`, and its classes form a numbered list beneath it.
+
+1. Save the PDF inside `notes/`, using a descriptive lowercase filename such as `csci-270-introduction-to-algorithms.pdf`.
+2. Open `index.html` and find the `<ol class="notes-list">` under the matching university.
+3. Add an entry inside that list:
 
 ```html
-<ul class="notes-list" aria-label="Coursework PDFs">
-  <li>
-    Linear algebra notes (Course name, quarter / year).
-    <a
-      href="notes/linear-algebra.pdf"
-      aria-label="Linear algebra notes (PDF)"
-    >[PDF]</a>
-  </li>
-</ul>
+<li>
+  <strong>MATH 25400</strong>: Basic Algebra.
+  <a
+    href="notes/math-25400-lecture-notes.pdf"
+    aria-label="MATH 25400 lecture notes (PDF)"
+  >[PDF]</a>
+</li>
 ```
 
-When adding the first note, remove this placeholder paragraph:
+To add another university, copy a whole university block:
 
 ```html
-<p class="notes-pending">Coursework notes will be added here.</p>
+<li>
+  <strong>University name</strong>
+  <ol class="notes-list" aria-label="University name class notes (PDFs)">
+    <li>...</li>
+  </ol>
+</li>
 ```
-
-For each additional PDF, add another `<li>...</li>` inside the same list.
 
 Use lowercase filenames with hyphens. Match filenames exactly in links, since published paths are case-sensitive.
 
@@ -158,10 +164,10 @@ To link to the section from the navigation, add:
 
 Each section ID must be unique, and its navigation link must match it.
 
-The navigation currently uses three equal columns. When adding a fourth link, update the `nav` rule in `assets/style.css`:
+The navigation currently uses four equal columns. When adding a fifth link, update the `nav` rule in `assets/style.css`:
 
 ```css
-grid-template-columns: repeat(4, minmax(0, 1fr));
+grid-template-columns: repeat(5, minmax(0, 1fr));
 ```
 
 Check the navigation at a phone-sized width after adding links.

@@ -49,6 +49,11 @@ nav {
 ul { margin: 0 0 17px; padding-left: 28px; }
 li { margin-bottom: 10px; overflow-wrap: anywhere; }
 .notes-list:empty { display: none; }
+/* University groups: unbulleted headings with an indented, numbered list of classes beneath each. */
+.notes-groups { list-style: none; padding-left: 0; }
+.notes-groups > li { margin-bottom: 14px; }
+.notes-groups .notes-list { margin: 8px 0 0; padding-left: 52px; }
+.notes-groups .notes-list > li { margin-bottom: 8px; }
 .notes-pending { color: #444; font-style: italic; }
 .site-footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #aaa; color: #444; font-size: 14px; }
 .site-footer p { margin: 0; }
